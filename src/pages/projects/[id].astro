@@ -41,3 +41,17 @@ const { Content } = await render(project);
   </main>
 </div>
 </Layout>
+<script>
+    // Con View Transitions los <video> se insertan por DOM, no por el parser:
+    // no arrancan su carga (networkState 3) y el autoplay nunca dispara.
+    // Forzamos load()+play() en cada navegación.
+    function initProjectVideos() {
+        document
+            .querySelectorAll<HTMLVideoElement>("video[autoplay]")
+            .forEach((v) => {
+                if (v.networkState === 3 || v.readyState === 0) v.load();
+                v.play().catch(() => {});
+            });
+    }
+    document.addEventListener("astro:page-load", initProjectVideos);
+</script>

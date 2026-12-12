@@ -268,6 +268,28 @@ import Layout from "../layouts/Layout.astro";
                                     },
                                 },
                             },
+                            Herramientas: {
+                                dir: {
+                                    "01-cifrado.txt": {
+                                        file: "=== CIFRADO Y PROTECCIÓN DE DATOS ===\n\nVeraCrypt    contenedores y volúmenes cifrados\nBitLocker    cifrado de disco completo en Windows\nLUKS         cifrado de disco en Ubuntu / Linux\nEFS          cifrado a nivel de fichero en Windows\nshred        borrado seguro sobreescribiendo el fichero\n\nLa idea: que perder el portátil no signifique perder los datos.",
+                                    },
+                                    "02-credenciales.txt": {
+                                        file: "=== CREDENCIALES Y AUTENTICACIÓN ===\n\nKeePass      gestor de contraseñas local, base cifrada\nBitwarden    gestor de contraseñas en la nube\nPAM + 2FA    segundo factor en el login de servidores Linux\nBiometría    verificación por huella / rostro\nPKI          CA raíz e intermedia propias para emitir certificados\n\nUna contraseña fuerte no sirve de nada si se reutiliza.",
+                                    },
+                                    "03-passwords.txt": {
+                                        file: "=== AUDITORÍA DE CONTRASEÑAS ===\n\nJohn the Ripper   crackeo de hashes: diccionario, reglas, fuerza bruta\nHashcat           crackeo acelerado por GPU\n\nPara qué: auditar la fortaleza de contraseñas propias y\nentender por qué un hash débil (o sin salt) no protege nada.",
+                                    },
+                                    "04-forense.txt": {
+                                        file: "=== ANÁLISIS FORENSE DE FICHEROS ===\n\nhexdump      leer el fichero en hexadecimal, byte a byte\n\nFile signatures (magic numbers): identificar el tipo REAL de\nun fichero por sus primeros bytes, sin fiarse de la extensión.\nUn .jpg puede no ser un .jpg.\n\n  PNG   89 50 4E 47\n  JPG   FF D8 FF\n  PDF   25 50 44 46   (%PDF)\n  ZIP   50 4B 03 04   (PK..)\n  ELF   7F 45 4C 46",
+                                    },
+                                    "05-hardening.txt": {
+                                        file: "=== FORTIFICACIÓN DEL ARRANQUE ===\n\nUEFI           configuración y fortificación del firmware\nSecure Boot    arranque firmado, bloquea binarios no confiables\nGRUB           contraseña en el gestor de arranque, para impedir\n               editar parámetros del kernel y colarse en single user\n\nSi alguien controla el arranque, controla la máquina entera:\nel cifrado del disco se defiende desde aquí.",
+                                    },
+                                    "06-osint.txt": {
+                                        file: "=== OSINT Y RECONOCIMIENTO ===\n\ndig              consultas DNS: A, MX, TXT, NS, transferencias de zona\nGoogle dorking   operadores avanzados para encontrar lo indexado\n                 que nunca debió indexarse\nShodan           buscador de dispositivos y servicios expuestos\nZoomEye          alternativa a Shodan para superficie expuesta\nTor              navegación anónima\nproxychains      encadenar proxies para el resto de herramientas\n\nTodo esto es información pública: la fase de reconocimiento\nes la que más revela y la que nadie vigila.",
+                                    },
+                                },
+                            },
                             "Imágenes": {
                                 dir: {
                                     "banner.jpg": { file: "" },
@@ -386,7 +408,26 @@ import Layout from "../layouts/Layout.astro";
             skills: () => {
                 print("Entorno:", "bright");
                 print("  <span class='accent'>Linux</span>  <span class='dim'>· entorno principal</span>");
-                print("  más skills de ciberseguridad en construcción...", "dim");
+                print("");
+                print("Áreas:", "bright");
+                const areas: [string, string][] = [
+                    ["Cifrado", "VeraCrypt · BitLocker · LUKS · EFS · shred"],
+                    ["Credenciales", "KeePass · Bitwarden · PAM+2FA · PKI"],
+                    ["Passwords", "John the Ripper · Hashcat"],
+                    ["Forense", "hexdump · file signatures"],
+                    ["Hardening", "UEFI · Secure Boot · GRUB"],
+                    ["OSINT", "dig · Shodan · ZoomEye · Tor + proxychains"],
+                ];
+                areas.forEach(([a, t]) =>
+                    print(
+                        `  <span class="accent">${a.padEnd(14)}</span><span class="dim">${t}</span>`,
+                    ),
+                );
+                print("");
+                print(
+                    'Detalle en <span class="u">~/Herramientas/</span> <span class="dim">(cd Herramientas && ls)</span>',
+                    "dim",
+                );
             },
             date: () => print(new Date().toString(), "bright"),
             banner: () => {

@@ -1,0 +1,22 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+    title="Página no encontrada | Héctor Fernández Piquer"
+    description="La página que buscas no existe o ha cambiado de dirección."
+    noindex
+>
+    <main class="px-6 py-20 text-center">
+        <h1 class="text-4xl sm:text-5xl font-black text-white">
+            Esta página sí va a la deriva
+        </h1>
+        <p class="mx-auto mt-5 max-w-xl text-lg text-slate-400">
+            La dirección no existe o ha cambiado. Desde aquí puedes retomar el rumbo.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-6 font-semibold text-cyan-300">
+            <a href="/" class="hover:underline">Ir al inicio</a>
+            <a href="/#projects" class="hover:underline">Ver proyectos</a>
+        </div>
+    </main>
+</Layout>

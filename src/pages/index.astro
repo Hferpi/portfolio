@@ -115,10 +115,37 @@ function makeSparkles(count: number) {
 ---
 
 <Layout
-    title="Ya no tan a la deriva | Full Stack Developer"
-    description="Portfolio de Héctor Fernández Piquer, desarrollador web Full Stack mid-level. Proyectos personales, habilidades técnicas y experiencia en desarrollo de aplicaciones industriales. Abierto a nuevos proyectos."
-    ogImage="/logo.webp"
+    title="Héctor Fernández Piquer | Desarrollador Full Stack en Castellón"
+    description="Desarrollador Full Stack en Vinaròs (Castellón). Portfolio con proyectos web, SaaS, apps móviles y automatizaciones."
 >
+    <script
+        is:inline
+        type="application/ld+json"
+        set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "WebSite",
+                    "@id": "https://hferpi.com/#website",
+                    name: "Héctor Fernández Piquer",
+                    url: "https://hferpi.com/",
+                    inLanguage: "es",
+                    publisher: { "@id": "https://hferpi.com/#person" },
+                },
+                {
+                    "@type": "Person",
+                    "@id": "https://hferpi.com/#person",
+                    name: "Héctor Fernández Piquer",
+                    jobTitle: "Desarrollador Full Stack",
+                    url: "https://hferpi.com/",
+                    sameAs: [
+                        "https://github.com/Hferpi",
+                        "https://www.linkedin.com/in/hector-fernandez-piquer",
+                    ],
+                },
+            ],
+        })}
+    />
     <Hero />
 
     <!-- Projects Section -->
@@ -214,7 +241,7 @@ function makeSparkles(count: number) {
                                                 <a
                                                     class="block h-full"
                                                     id={`projects-${id}`}
-                                                    href={`/projects/${id}`}
+                                                    href={`/projects/${id}/`}
                                                 >
                                                     <Image
                                                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -301,7 +328,7 @@ function makeSparkles(count: number) {
 
                                                 <a
                                                     title="Ver detalles del proyecto"
-                                                    href={`/projects/${id}`}
+                                                    href={`/projects/${id}/`}
                                                     class={`inline-block pt-1 text-sm font-medium underline underline-offset-4 ${theme.link}`}
                                                 >
                                                     Más detalles →

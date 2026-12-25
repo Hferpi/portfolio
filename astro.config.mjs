@@ -10,5 +10,8 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap()]
+  integrations: [
+    // /console/ lleva noindex: no debe aparecer en el sitemap
+    sitemap({ filter: (page) => !page.includes('/console') })
+  ]
 });

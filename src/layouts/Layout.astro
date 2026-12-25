@@ -10,11 +10,14 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   canonical?: string;
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = '/logo.webp', ogType = 'website', canonical } = Astro.props;
+const { title, description, ogImage = '/og.png', ogType = 'website', canonical, noindex = false } = Astro.props;
 const site = Astro.site ? Astro.site.toString() : 'https://hferpi.com';
-const url = canonical ? new URL(canonical, site).toString() : new URL(Astro.url.pathname, site).toString();
+// El hosting redirige las rutas sin barra final: la canónica debe llevarla siempre.
+const path = canonical ?? Astro.url.pathname;
+const url = new URL(path.endsWith('/') ? path : `${path}/`, site).toString();
 ---
 
 <!doctype html>
@@ -25,8 +28,10 @@ const url = canonical ? new URL(canonical, site).toString() : new URL(Astro.url.
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
 		<meta name="generator" content={Astro.generator} />
-		<link rel="canonical" href={url} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
 
+		<meta property="og:site_name" content="Héctor Fernández Piquer" />
+		<meta property="og:locale" content="es_ES" />
 		<meta property="og:title" content={title} />
 		<meta property="og:url" content={url} />
 		<meta property="og:type" content={ogType} />
